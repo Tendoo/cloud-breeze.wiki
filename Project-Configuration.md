@@ -52,7 +52,7 @@ If you're using the project locally and have not yet setup an mail provider, the
 
 You can then set the value "MAIL_DRIVER" to 'log' like so :
 
-`MAIL_DRIVER=mailgun`
+`MAIL_DRIVER=log`
 
 Once that you're done with this, you're ready to get started. All you have to do is to serve the project if you're running locally : 
 
