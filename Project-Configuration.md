@@ -19,3 +19,20 @@ return [
      ],
 ]
 ```
+
+## Error Handling
+Tendoo CMS has his own way to handle errors. This error handler has been made to display errors for production projects and to display a more accurate details for the system errors.
+
+In order to add support for theses errors, your `App\Http\Exceptions\Handler` must extends `Tendoo\Core\Exceptions\TendooHandler` which already extends `Illuminate\Foundation\Exceptions\Handler`.
+
+```php
+<?php
+namespace App\Exceptions;
+
+use Exception;
+use Tendoo\Core\Exceptions\TendooHandler;
+
+class Handler extends TendooHandler
+{
+    // ... 
+```
