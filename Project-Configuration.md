@@ -20,7 +20,7 @@ return [
 ]
 ```
 
-## Error Handling
+## 2 - Error Handling
 Tendoo CMS has his own way to handle errors. This error handler has been made to display errors for production projects and to display a more accurate details for the system errors.
 
 In order to add support for theses errors, your `App\Http\Exceptions\Handler` must extends `Tendoo\Core\Exceptions\TendooHandler` which already extends `Illuminate\Foundation\Exceptions\Handler`.
@@ -36,3 +36,26 @@ class Handler extends TendooHandler
 {
     // ... 
 ```
+
+## 3 - Publish Vendors
+Tendoo CMS uses Bootstrap 4 Material and other assets dependencies. They needs to be published in order to use the project correctly. Use the default Laravel command to publish vendors like so : 
+
+`php artisan vendor:publish`
+
+The assets are located under the following tags :
+
+* tendoo-assets
+* tendoo-config
+
+## 4 - Mail Configuration
+If you're using the project locally and have not yet setup an mail provider, then we encourage you to change the provider by default on the .env file. 
+
+You can then set the value "MAIL_DRIVER" to 'log' like so :
+
+`MAIL_DRIVER=mailgun`
+
+Once that you're done with this, you're ready to get started. All you have to do is to serve the project if you're running locally : 
+
+`php artisan serve`
+
+Or to access directly to the project remotely.
