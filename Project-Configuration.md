@@ -5,7 +5,7 @@ Tendoo CMS has his own User Model build-in. In order for some feature to work pr
 
 You'll then have to change the providers key on the auth configuration like so : 
 
-`php
+```php
 <?php
 return [
     /**
@@ -18,4 +18,4 @@ return [
         ],
      ],
 ]
-`
+```
