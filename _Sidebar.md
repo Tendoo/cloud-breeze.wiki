@@ -1,3 +1,3 @@
-* Hooks
-** Actions
-** Filters
+* [Hooks](https://github.com/Tendoo/cms/wiki/Hooks)
+* Actions
+* Filters
