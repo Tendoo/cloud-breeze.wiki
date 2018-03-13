@@ -3,7 +3,7 @@ This filter receive one paramter which has the current dahsboard menu. The retur
 *Example*
 
 ```php
-use Tendoo\Core\Services\Hook
+use Tendoo\Core\Facades\Hook
 //...
 
 Hook::addFilter( 'dashboard.menus', function( $menus ) {
