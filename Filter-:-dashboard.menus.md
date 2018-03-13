@@ -13,6 +13,8 @@ Hook::addFilter( 'dashboard.menus', function( $menus ) {
     $menu->href = route( 'my-route' );
     $menu->namespace = 'sample-menu';
     $menu->text = __( 'Custom Menu' );
+    // let's push the new menu to the menu collection
+    $menus[]  = $menu;
     return $menus;
 });
 ```
