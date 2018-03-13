@@ -10,4 +10,4 @@ Filter provide a way to modify data used on system on run time. It might be used
 
 |                                                                                 |  |  |
 |---------------------------------------------------------------------------------|--|--|
-| [dashboard.menus](https://github.com/Tendoo/cms/wiki/_Filter-:-dashboard.menus) |--|--| 
+| [dashboard.menus](https://github.com/Tendoo/cms/wiki/_Filter-:-dashboard.menus) |  |  | 
