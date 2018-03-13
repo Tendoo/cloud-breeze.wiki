@@ -8,6 +8,6 @@ Actions occur when a specific event is triggered. This actions handler report to
 
 Filter provide a way to modify data used on system on run time. It might be used to add custom menus, change the redirection page, remove or add columns to a table and so on.
 
-|                                                                                 |  |  |
+| List Of Filters                                                                 |  |  |
 |---------------------------------------------------------------------------------|--|--|
 | [dashboard.menus](https://github.com/Tendoo/cms/wiki/_Filter-:-dashboard.menus) |  |  | 
