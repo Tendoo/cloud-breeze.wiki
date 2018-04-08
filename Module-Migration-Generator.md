@@ -1,4 +1,5 @@
 The module migration helps you to create database migration for a specific module. it can be acheive quickly using the Migration Generator Command on Artisan Console. Here is the basic schema of the artisan command : 
+
 `module:migration {module namespace}  {--delete=}`
 
 ### Module Namepace
