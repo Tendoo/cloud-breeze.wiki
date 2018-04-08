@@ -11,7 +11,7 @@ Tendoo CMS is a Laravel 5 package build to create web application in no time. Th
 ## Generators
 - Modules Generator
 - Modules Model Generator
-- Modules Migration Generator
+- [Modules Migration Generator](https://github.com/Tendoo/cms/wiki/Module-Migration-Generator)
 - Modules Controller Generator
 - Modules Crud Generator
 
