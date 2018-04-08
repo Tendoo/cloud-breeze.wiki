@@ -24,7 +24,7 @@ Let you define the migration table name, with no spaces or any special character
 ### --schema option
 Let you defined the schema structure. It's structured as following : 
 
-`--schema={column name}|{column type}`
+`--schema={column name}:{column type}|{second column name}:{column type}`
 
 The column type are defined as on [Laravel Schema Column methods name](https://laravel.com/docs/4.2/schema#adding-columns).
 If the field type is not provided, the default field type "string" is used by default.
