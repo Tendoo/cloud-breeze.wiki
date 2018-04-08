@@ -28,5 +28,10 @@ Let you defined the schema structure. It's structured as following :
 
 The column type are defined as on [Laravel Schema Column methods name](https://laravel.com/docs/4.2/schema#adding-columns).
 If the field type is not provided, the default field type "string" is used by default.
+Here is an example : 
+
+`php artisan module:migration Foo`
+
+`> Create Foo Table --table=foo --schema=title:string|message:text`
 
 
