@@ -2,4 +2,4 @@
 * Actions
 * Filters
 
-* How to expose an API endpoint
+* API Endpoint
