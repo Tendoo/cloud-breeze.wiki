@@ -34,3 +34,21 @@ As you can notice, the client_key and the client_secret are also required. It's 
 
 ![Oauth Request Page](https://drive.google.com/uc?export=download&id=1dGOFGegNnKcQ_Rd5dsX9GZ4rszp8pn7a)
 
+Here is how to register an endpoint
+
+```php
+// this snippets might be included on the Module main class (__construct).
+Hook::addFilter( 'load.api', function( $object, $namespace ) {
+    if ( $namespace == 'envato-licences' ) {
+        $stdClass           =   new \stdClass;
+        $stdClass->model    =   Models\EnvatoLicence::class; // <= this point to a model (which should be used on top)
+        $stdClass->where    =   [
+            'user_id'       =>  Auth::id() // <= the system automatically log in the users which has granted the oauth request
+        ];
+        $stdClass->scope    =   'envato-licences'; // <= mentionning the scope of the endpoint is required.
+        return $stdClass;
+    }
+    return $object;
+}, 10, 2 );
+```
+
