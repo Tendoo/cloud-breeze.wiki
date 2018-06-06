@@ -10,7 +10,7 @@ Before registering an endpoint, the developper should first register endpoint sc
 namespace Modules\Foo;
 
 use Tendoo\Core\Facades\Hook; // <= requesting Hook Class
-use Tendoo\Core\Services\TendooModule; <= requesting Tendoo Module Service
+use Tendoo\Core\Services\TendooModule; // <= requesting Tendoo Module Service
 
 class FooModule extends TendooModule
 {
@@ -26,3 +26,9 @@ class FooModule extends TendooModule
     }
 }
 ```
+Once registered, when the application would like to request this permission, the scope must be included on the request uri like so : 
+`http://yourapiserver.com/oauth?scopes=custom-scope,another-scope&client_key=[some key]&client_secret[some secret]`
+As you can notice, the client_key and the client_secret are also required. It's also possible to request more than one scope, by separating scope name by a coma. If all requested scopes are available, the request screen will look similar to this : 
+
+![Oauth Request Page](https://drive.google.com/uc?export=download&id=1dGOFGegNnKcQ_Rd5dsX9GZ4rszp8pn7a)
+
