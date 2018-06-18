@@ -44,4 +44,21 @@ Route::middleware([ 'load.api' ])->group( function(){
     Route::get( '/api/goo/bar', 'FooController@barMethod' );
 });
 ```
-Once protected, the method `"barMethod"` should check if the current request has access to the current route according to the scope defined. You can then protect your route (or rather your method) using the property "requireScope" available as a method of the `"ApiController"` controller, parent of the controller `"FooController"`.
+Once protected, the method `"barMethod"` should check if the current request has access to the current route according to the scope defined. You can then protect your route (or rather your method) using the property `"requireScope"` available as a method of the `"ApiController"` controller, parent of the controller `"FooController"`.
+
+```php
+class FooController
+    // constructor
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    // bar method
+    public function barMethod()
+    {
+        $this->requireScope( 'custom.scope.namespace' );
+        return [ 1, 2, 3, 4 ];
+    }
+}
+```
