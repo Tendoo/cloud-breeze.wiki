@@ -48,6 +48,7 @@ Once protected, the method `"barMethod"` should check if the current request has
 
 ```php
 class FooController
+{
     // constructor
     public function __construct()
     {
