@@ -41,7 +41,7 @@ By convention, all api routes should be prefixed with a `"api/"` slug. This rout
 On a module, the protection should be implemented like so : 
 ```php
 Route::middleware([ 'load.api' ])->group( function(){
-    Route::get( '/api/goo/bar', 'FooController@barMethod' );
+    Route::get( '/api/foo/bar', 'FooController@barMethod' );
 });
 ```
 Once protected, the method `"barMethod"` should check if the current request has access to the current route according to the scope defined. You can then protect your route (or rather your method) using the property `"requireScope"` available as a method of the `"ApiController"` controller, parent of the controller `"FooController"`.
