@@ -34,7 +34,8 @@ As you can notice, the client_key and the client_secret are also required. It's 
 
 ![Oauth Request Page](https://drive.google.com/uc?export=download&id=1dGOFGegNnKcQ_Rd5dsX9GZ4rszp8pn7a)
 
-** How to protect an endpoint
+### How to protect an endpoint ?
+
 By convention, all api routes should be prefixed with a `"api/"` slug. This route should then be linked to a controller which extends the controller `Tendoo\Core\Http\Controllers\ApiController` and should be added under the middleware `"load.api"`, which basically proceed to a verification of the API keys available on the HTTP header.
 
 On a module, the protection should be implemented like so : 
@@ -43,4 +44,4 @@ Route::middleware([ 'load.api' ])->group( function(){
     Route::get( '/api/goo/bar', 'FooController@barMethod' );
 });
 ```
-
+Once protected, the method `"barMethod"` should check if the current request has access to the current route according to the scope defined. You can then protect your route (or rather your method) using the property "requireScope" available as a method of the `"ApiController"` controller, parent of the controller `"FooController"`.
