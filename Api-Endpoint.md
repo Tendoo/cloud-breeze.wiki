@@ -28,7 +28,7 @@ class FooModule extends TendooModule
 ```
 Once registered, when the application would like to request this permission, the scope must be included on the request uri like so : 
 
-`http://yourapiserver.com/oauth?scopes=custom-scope,another-scope&client_key=[some key]&client_secret[some secret]`
+`http://yourapiserver.com/oauth?scopes=custom.scope.namespace,another.scope.namespace&client_key=[some key]&client_secret[some secret]`
 
 As you can notice, the client_key and the client_secret are also required. It's also possible to request more than one scope, by separating scope name by a coma. If all requested scopes are available, the request screen will look similar to this : 
 
