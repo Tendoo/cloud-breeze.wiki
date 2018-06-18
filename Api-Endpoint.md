@@ -34,21 +34,13 @@ As you can notice, the client_key and the client_secret are also required. It's 
 
 ![Oauth Request Page](https://drive.google.com/uc?export=download&id=1dGOFGegNnKcQ_Rd5dsX9GZ4rszp8pn7a)
 
-Here is how to register an endpoint
+** How to protect an endpoint
+By convention, all api routes should be prefixed with a `"api/"` slug. This route should then be linked to a controller which extends the controller `Tendoo\Core\Http\Controllers\ApiController` and should be added under the middleware `"load.api"`, which basically proceed to a verification of the API keys available on the HTTP header.
 
+On a module, the protection should be implemented like so : 
 ```php
-// this snippets might be included on the Module main class (__construct).
-Hook::addFilter( 'load.api', function( $object, $namespace ) {
-    if ( $namespace == 'envato-licences' ) {
-        $stdClass           =   new \stdClass;
-        $stdClass->model    =   Models\EnvatoLicence::class; // <= this point to a model (which should be used on top)
-        $stdClass->where    =   [
-            'user_id'       =>  Auth::id() // <= the system automatically log in the users which has granted the oauth request
-        ];
-        $stdClass->scope    =   'envato-licences'; // <= mentionning the scope of the endpoint is required.
-        return $stdClass;
-    }
-    return $object;
-}, 10, 2 );
+Route::middleware([ 'load.api' ])->group( function(){
+    Route::get( '/api/goo/bar', 'FooController@barMethod' );
+});
 ```
 
