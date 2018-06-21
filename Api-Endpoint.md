@@ -58,7 +58,7 @@ class FooController
     // bar method
     public function barMethod()
     {
-        $this->requireScope( 'custom.scope.namespace' );
+        $this->scopeGuard( 'custom.scope.namespace' );
         return [ 1, 2, 3, 4 ];
     }
 }
