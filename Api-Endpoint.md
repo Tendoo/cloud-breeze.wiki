@@ -36,11 +36,11 @@ As you can notice, the client_key and the client_secret are also required. It's 
 
 ### How to protect an endpoint ?
 
-By convention, all api routes should be prefixed with a `"api/"` slug. This route should then be linked to a controller which extends the controller `Tendoo\Core\Http\Controllers\ApiController` and should be added under the middleware `"load.api"`, which basically proceed to a verification of the API keys available on the HTTP header.
+By convention, all api routes should be prefixed with a `"api/"` slug. This route should then be linked to a controller which extends the controller `Tendoo\Core\Http\Controllers\ApiController` and should be added under the middleware `"api.guard"`, which basically proceed to a verification of the API keys available on the HTTP header.
 
 On a module, the protection should be implemented like so : 
 ```php
-Route::middleware([ 'load.api' ])->group( function(){
+Route::middleware([ 'api.guard' ])->group( function(){
     Route::get( '/api/foo/bar', 'FooController@barMethod' );
 });
 ```
