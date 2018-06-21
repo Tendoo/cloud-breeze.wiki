@@ -17,7 +17,7 @@ class FooModule extends TendooModule
     public function __construct()
     {
           Hook::addFilter( 'api.scopes', function( $scopes ) {
-               $scopes[ 'custom-scope' ] = [
+               $scopes[ 'custom.scope.namespace' ] = [
                     'title' => __( 'Read Email' ),
                     'description' => __( 'Grant the access to your email.' )
                ];
