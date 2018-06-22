@@ -25,6 +25,15 @@ class FooModule extends TendooModule
     }
 }
 ```
-For a following result.
+
+Now here is how the "custom-view" file looks like : 
+
+```html
+<div class="col-md-12 mb-4 d-flex justify-content-center">
+    <h1>Hello World</h1>
+</div>
+```
+
+For the following result.
 
 ![screenshot-laravels go-2018 06 22-11-21-08](https://user-images.githubusercontent.com/5265663/41771879-839f35d4-760e-11e8-8f33-ab3a383d77d6.png)
