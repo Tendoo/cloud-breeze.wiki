@@ -18,7 +18,7 @@ class FooModule extends TendooModule
     {
         parent::__construct( __FILE__ );
         Hook::addFilter( 'auth.logo', function(){
-            return '<h1>Hello World</h1>';
+            return 'Foo::custom-view'; // where Foo is your module namespace and "custom-view" is the view file with the "Views" folder which should be used.
         });
     }
 }
