@@ -3,6 +3,7 @@ Tendoo CMS is a Laravel 5 package build to create web application in no time. Th
 ## Setup & Configuration
 - [Package Installation](https://github.com/Tendoo/cms/wiki/Package-Installation)
 - [Project Configuration](https://github.com/Tendoo/cms/wiki/Project-Configuration)
+- [Enable Oauth Services](https://github.com/Tendoo/cms/wiki/enable-oauth-service)
 
 ## Installation
 - Database Configuration
