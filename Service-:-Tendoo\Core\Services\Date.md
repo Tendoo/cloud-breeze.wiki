@@ -2,5 +2,10 @@
 #### Description 
 instance is a method which return a Carbon/Carbon instance.
 
-#### return
+#### Return
 Carbon object instance.
+
+#### Usage
+```php
+$date app()->make( 'Tendoo\Core\Helpers\Date' );
+```
