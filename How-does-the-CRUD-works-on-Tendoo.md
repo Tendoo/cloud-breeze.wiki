@@ -1,6 +1,6 @@
 The CRUD API helps you to create quick CRUD interfaces with "Create", "Read", "Update" and "Delete" permissions. 
 
-### How to register a CRUD component
+### How to register a CRUD resource
 It's registered using the filter `register.crud` like so : 
 
 ```php
@@ -14,9 +14,9 @@ Hook::addFilter( 'register.crud', function( $namespace ){
 
 This will bind a class for a specific crud namespace : "mycrud". 
 
-### Create controllers for a CRUD component
+### Create controllers for a CRUD resource
 
-The CRUD API doesn't create routes for you. You have the capacity to define the shape of the route you want for your CRUD component. However, you have the capacity to use the build-in interfaces to generate a CRUD layout. Let's assume we want out crud to display the list of entries on the following route : `dashboard/customers`. Then on the module route, we'll create a route like so.
+The CRUD API doesn't create routes for you. You have the capacity to define the shape of the route you want for your CRUD resource. However, you have the capacity to use the build-in interfaces to generate a CRUD layout. Let's assume we want out crud to display the list of entries on the following route : `dashboard/customers`. Then on the module route, we'll create a route like so.
 
 `Modules\FooModule\Routes\Web.php`
 ```php
@@ -44,3 +44,36 @@ class NexoPOSController extends Controller
     }
 }
 ```
+
+### How to configure a CRUD Object
+Usually a crud object can be generated using the Command `module:crud {namespace}`. This will generate a CRUD file on the CRUD directory of the module crud folder : `Modules\FooModule\Crud`
+Let's see in details the usefulness of each properties and methods.
+
+#### `protected $table (string)`
+this protected property hold the table name, subject of the CRUD resource.
+
+#### `protected $mainRoute (string)`
+this property hold the base route to the list of entries.
+
+#### `protected $namespace (string)` 
+this property hold the name of the crud resouce. This should be unique.
+
+#### `protected $model (string)`
+this property hold the class name of the model used by the crud resource.
+
+#### `public $relations`
+this property hold the join relationship with othes tables. it's build like so :
+
+```php
+public $relations = [
+    [ "foreign table name", "local table key", "=", "foreign table key" ]
+]
+```
+using that property, you can build as many relationship as you want.
+
+#### `public $fillable`
+This property define the fillable fields for the crud resource.
+
+#### `public function __construct()`
+It's the place where the titles and descriptions are defined. It's also the place where the actions of the list are defined.
+
