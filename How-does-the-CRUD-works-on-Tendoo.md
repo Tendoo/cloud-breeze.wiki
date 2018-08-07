@@ -46,7 +46,7 @@ class NexoPOSController extends Controller
 ```
 
 ### How to configure a CRUD Object
-Usually a crud object can be generated using the Command `module:crud {namespace}`. This will generate a CRUD file on the CRUD directory of the module crud folder : `Modules\FooModule\Crud`
+Usually a crud object can be generated using the Command `module:crud {namespace}`. This will generate a CRUD file on the CRUD directory of the module : `Modules\FooModule\Crud`
 Let's see in details the usefulness of each properties and methods.
 
 #### `protected $table (string)`
