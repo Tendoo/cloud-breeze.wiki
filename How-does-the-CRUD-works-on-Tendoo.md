@@ -77,3 +77,18 @@ This property define the fillable fields for the crud resource.
 #### `public function __construct()`
 It's the place where the titles and descriptions are defined. It's also the place where the actions of the list are defined.
 
+```php
+public function __construct()
+{
+    parent::__construct();
+
+    $this->list_title           =   __( 'Customers List' );
+    $this->list_description     =   __( 'List all customers' );  
+    $this->edit_title           =   __( 'Edit a customer' );
+    $this->edit_description     =   __( 'Edit a customer details' );  
+    $this->create_title         =   __( 'Create a customer' );
+    $this->create_description   =   __( 'Create a new customer.' );
+
+    Hook::addFilter( 'crud.entry', [ $this, 'setActions' ], 10, 2 );
+}
+```
