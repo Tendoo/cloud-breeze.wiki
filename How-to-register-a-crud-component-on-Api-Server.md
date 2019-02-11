@@ -27,3 +27,17 @@ public function getLabels()
    ];
 }
 ```
+
+### Defining the URL
+the url are used to ensure the navigation throughout the crud component. This should be configured from the method "getLinks" which belongs to the crud instance. This method should then return an associative array with the following shape : 
+
+```php
+public function getLinks()
+{
+    return [
+        'create'    =>  '/dashboard/crud/envato-licences/create',
+        'list'    =>  '/dashboard/crud/envato-licences',
+        'edit'    =>  '/dashboard/crud/envato-licences/edit/#',
+    ];
+}
+```
