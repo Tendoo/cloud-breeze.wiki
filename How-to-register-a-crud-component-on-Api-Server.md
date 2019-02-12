@@ -68,9 +68,7 @@ Every action which should be taken to a crud entity goes through an access verif
 ```php
 public function canAccess( $fields )
 {
-    $users      =   app()->make( Users::class );
-    
-    if ( $users->is([ 'admin' ] ) ) {
+    if ( /** if the user has access **/ ) {
         return [
             'status'    =>  'success',
             'message'   =>  __( 'The access is granted.' )
@@ -84,3 +82,4 @@ The `canAccess` method accepts an array with 3 keys : `namespace`, `type` and `i
 - `namespace` is a string of the current crud resource. It mean to be unique and always provided.
 - `type` is a string of the current ui the user attempt to access. It could be "crud.create" or "crud.edit"
 - `id` is a number of the current entry which will be edited. This id is a `number` only while editing a resource. Otherwise it's `null`.
+Don't forget to import : `Tendoo\Core\Exceptions\AccessDeniedException` on top of the crud class.
