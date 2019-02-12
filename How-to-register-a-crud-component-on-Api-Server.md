@@ -83,3 +83,18 @@ The `canAccess` method accepts an array with 3 keys : `namespace`, `type` and `i
 - `type` is a string of the current ui the user attempt to access. It could be "crud.create" or "crud.edit"
 - `id` is a number of the current entry which will be edited. This id is a `number` only while editing a resource. Otherwise it's `null`.
 Don't forget to import : `Tendoo\Core\Exceptions\AccessDeniedException` on top of the crud class.
+
+### Catch an form request : while creating and editing
+You could perform additionnal actions while creating or editing a crud entity. This could respectively be made with the method : `filterPostInputs` and `filterPutInputs`. These two method receive the current form data (as an array) and you could perform any kind of modification you wants over it. Make sure to return the `$inputs` provided as a parameter.
+
+```php
+/**
+ * Filter POST input fields
+ * @param array of fields
+ * @return array of fields
+ */
+public function filterPostInputs( $inputs )
+{
+    return $inputs;
+}
+```
