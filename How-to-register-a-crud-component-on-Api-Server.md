@@ -23,6 +23,8 @@ public function getLabels()
        'create_new' => __( 'Your text here' ),
        'create_title' => __( 'Your text here' ),
        'create_description' => __( 'Your text here' ),
+       'edit_title' => __( 'Your text here' ),
+       'edit_description' => __( 'Your text here' ),
        'back_to_list' => __( 'Your text here' ),
    ];
 }
@@ -41,3 +43,21 @@ public function getLinks()
     ];
 }
 ```
+
+### Defining the fields
+You can choose to handle the field within the class (Crud) or save it elsewhere. Usually, the fields are saved within a separate class responsible of serving the fields. However, you should have a method `getFields` within your crud class which receive 1 optional parameter. That optional parameter could be `null` or an instance of the module of the crud and return an array of fields.
+This module is transfered to the class responsible of the field which will populate the form accordingly.
+
+```php
+/**
+ * Fields
+ * @param  object/null
+ * @return  array of field
+ */
+public function getFields( EnvatoLicence $entry = null ) 
+{
+    $fields     =   app()->make( Field::class );
+    return $fields->get( YourField::class, 'get', $entry );
+}
+```
+We do assume `YourField` is imported on the top of the crud resource.
