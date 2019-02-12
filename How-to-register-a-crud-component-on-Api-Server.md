@@ -60,4 +60,27 @@ public function getFields( EnvatoLicence $entry = null )
     return $fields->get( YourField::class, 'get', $entry );
 }
 ```
-We do assume `YourField` is imported on the top of the crud resource.
+We do assume `YourField` and `Field` are imported on the top of the crud resource.
+
+### Restricing an access to a resource
+Every action which should be taken to a crud entity goes through an access verification. This is performed to proceed a verification before a crud interface loads. For example, if a user attempt to a edit something and don't have access to that privilege, before loading the edit ui, an error will be throwed.
+
+```php
+public function canAccess( $fields )
+{
+    $users      =   app()->make( Users::class );
+    
+    if ( $users->is([ 'admin' ] ) ) {
+        return [
+            'status'    =>  'success',
+            'message'   =>  __( 'The access is granted.' )
+        ];
+    }
+
+    throw new AccessDeniedException( __( 'You don\'t have access to that ressource' ) );
+}
+```
+The `canAccess` method accepts an array with 3 keys : `namespace`, `type` and `id`.
+- `namespace` is a string of the current crud resource. It mean to be unique and always provided.
+- `type` is a string of the current ui the user attempt to access. It could be "crud.create" or "crud.edit"
+- `id` is a number of the current entry which will be edited. This id is a `number` only while editing a resource. Otherwise it's `null`.
