@@ -7,3 +7,14 @@ The CanAccess method (and guard) help you to prevent unauthorized access to cert
    "id": "[optional id of the resource being edited]"
 }
 ```
+The server can response in 2 differents ways.
+
+### AsyncResponse
+An AsyncResponse is a common response send by the server. It consist of an JSON object with the following shape : 
+
+```json
+{
+   "status": "failed, success, info, danger",
+   "message": "[message send by the server]"
+}
+```
