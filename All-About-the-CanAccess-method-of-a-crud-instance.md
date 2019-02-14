@@ -24,3 +24,13 @@ If the response match the following shape, the application will open a Snackbar 
 ### RedirectException
 A redirect exception is a requirest which makes the application proceed to a redirection. This redirection could be 
 within the same application or outside. in both cases, Tendoo CMS detect the protocol used an proceed to the redirection, after having opened a snackbar notification with the server response.
+
+A RedirectException response usually looks like this : 
+
+```json
+{
+   "status": "failed, success, info, danger"
+   "message" : "[message send by the server]",
+   "redirectTo": "[url or relative path for the redirection]"
+}
+``` 
