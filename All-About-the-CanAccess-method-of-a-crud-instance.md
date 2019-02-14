@@ -3,7 +3,7 @@ The CanAccess method (and guard) help you to prevent unauthorized access to cert
 ```json
 {
    "type": "'crud.create' or 'crud.edit'",
-   "namespace": "[specific namespace of the crud]"
+   "namespace": "[specific namespace of the crud]",
    "id": "[optional id of the resource being edited]"
 }
 ```
