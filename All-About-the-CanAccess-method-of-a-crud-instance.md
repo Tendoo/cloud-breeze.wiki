@@ -29,7 +29,7 @@ A RedirectException response usually looks like this :
 
 ```json
 {
-   "status": "failed, success, info, danger"
+   "status": "failed, success, info, danger",
    "message" : "[message send by the server]",
    "redirectTo": "[url or relative path for the redirection]"
 }
