@@ -18,3 +18,9 @@ An AsyncResponse is a common response send by the server. It consist of an JSON 
    "message": "[message send by the server]"
 }
 ```
+
+If the response match the following shape, the application will open a Snackbar notification and display the response. However the response could be different.
+
+### RedirectException
+A redirect exception is a requirest which makes the application proceed to a redirection. This redirection could be 
+within the same application or outside. in both cases, Tendoo CMS detect the protocol used an proceed to the redirection, after having opened a snackbar notification with the server response.
