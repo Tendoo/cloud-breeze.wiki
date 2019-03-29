@@ -1,5 +1,7 @@
-Since Tendoo CMS is a laravel package, it can be found on [Packagist](https://packagist.org/packages/tendoo/cms) and installed using Composer like so : 
+Cloud breeze is a laravel package. it can then be installed via composer using the following command :
 
-`composer require tendoo/cms:dev-master`
+`composer require tendoo/cms`
 
-You can check the packagist description file to see the dependencies which will be included during the installation.
+You should make sure to have a Laravel installation running. The required version is the version 5.8. Once installed, you should publish the assets by running the following artisan command : 
+
+`php artisan tendoo:publish`
