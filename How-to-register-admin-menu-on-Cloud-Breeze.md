@@ -5,13 +5,16 @@ The first step is to register a filter hook, which will handle menus. The regist
 
 ```php
 use Tendoo\Core\Facades\Hook
-//... assuming you're on a class
-public function __construct()
+class MyClass 
 {
-    Hook::addFilter( 'dashboard.menus', function( $menus ) {
-        // register your menu here
-        return $menus;
-    });
+    //... assuming you're on a class
+    public function __construct()
+    {
+        Hook::addFilter( 'dashboard.menus', function( $menus ) {
+            // register your menu here
+            return $menus;
+        });
+    }
 }
 ```
 
