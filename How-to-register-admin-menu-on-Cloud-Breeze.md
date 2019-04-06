@@ -4,7 +4,7 @@ Most of the time, you'll create Crud resource available on Cloud Breeze. In orde
 The first step is to register a filter hook, which will handle menus. The registration is made like so : 
 
 ```php
-use Tendoo\Core\Facades\Hook
+use Tendoo\Core\Facades\Hook;
 class MyClass 
 {
     //... assuming you're on a class
