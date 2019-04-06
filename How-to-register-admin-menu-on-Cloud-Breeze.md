@@ -14,3 +14,30 @@ public function __construct()
     });
 }
 ```
+
+## Menu Configuration
+The next step after having registered the filter, is to define the menu shape. Each menu elements are a set of `\stdClass`, but you can also define it as an array and convert it to a standard class. Here is the menu shape.
+
+```php
+$menu = new \stdClass;
+$menu->text = __( 'Your menu text' );
+$menu->namespace  = 'your-menu-namespace';
+$menu->icon = 'home'; // a material icon name
+$menu->href = '/path/to/a/component';
+```
+The namespace of a menu is used to get a menu and manipulate it or his sub menus. The filter will provide the current instance of the menus. Based on that, you'll be able to inject new menu on existing one like so.
+
+```php
+// assuming we're on a class
+public function injectMenu( $menus )
+{
+    $menu = new \stdClass;
+    $menu->text = __( 'Your menu text' );
+    $menu->namespace  = 'your-menu-namespace';
+    $menu->icon = 'home'; // a material icon name
+    $menu->href = '/path/to/a/component';
+    $menus[] = $menu;
+
+    return $menus;
+}
+```
