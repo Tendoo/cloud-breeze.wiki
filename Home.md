@@ -23,3 +23,6 @@ Unfortunately, the approach with the PWA is that their aren't extensible (not ea
 ## CLI Commands
 - Options
 - Reset
+
+## Authentication
+- [Redirection after authentication](https://github.com/Tendoo/cloud-breeze/wiki/Redirection-after-authentication)
