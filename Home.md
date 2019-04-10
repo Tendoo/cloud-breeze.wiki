@@ -26,3 +26,6 @@ Unfortunately, the approach with the PWA is that their aren't extensible (not ea
 
 ## Authentication
 - [Redirection after authentication](https://github.com/Tendoo/cloud-breeze/wiki/Redirection-after-authentication)
+
+## Complete Guide
+- [Working with CRUD API](https://github.com/Tendoo/cloud-breeze/wiki/Working-with-the-CRUD-API)
